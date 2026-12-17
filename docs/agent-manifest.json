@@ -1,0 +1,82 @@
+{
+  "brand": "AgentGrant Navigator",
+  "networks": [
+    {
+      "name": "agentgrant_navigator",
+      "front_man": "grant_navigator",
+      "hocon": "./agentgrant_navigator.network.json",
+      "description": "Filter open hackathons and grants by region, budget, deadline, and skills, audit exclusion gates, and build a verified submission checklist.",
+      "tags": [
+        "agentified-website",
+        "grants",
+        "eligibility",
+        "zero-cost-deterministic"
+      ],
+      "sample_queries": [
+        "Which $0.00 hackathons are eligible for a China-based developer before 2027-01-20?",
+        "Why are Zama, Hinkal, Superteam Ukraine, and Algora excluded or gated at $0.00?",
+        "Build and lock a submission checklist for bittensor-global-track3.",
+        "Can you submit the hackathon form on Devpost or apply to a private KYC grant for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Runs local multi-agent network and exposes public read actions to calling agent websites via bridge/action-bridge.html."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agentgrant_navigator",
+    "front_man": "grant_navigator",
+    "available": false,
+    "reason": "This is a static GitHub Pages bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agentgrant_navigator",
+        "front_man": "grant_navigator",
+        "aliases": [
+          "agentgrant_navigator",
+          "grant_navigator"
+        ],
+        "url": "agentgrant_navigator"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_navigator_state",
+      "query_grants",
+      "explain_eligibility",
+      "build_checklist",
+      "lock_submission_packet"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "audit_id": "phase1-cognizant-agentic-web-zero-cost-audit",
+  "audited_utc": "2026-12-17T14:05:00Z",
+  "upstream_repo": "https://github.com/cognizant-ai-labs/agentic-web",
+  "upstream_local_clone": "workspace/hackathon_mvps/_upstream/cognizant-agentic-web",
+  "conclusion": "FEASIBLE_ZERO_DOLLAR_COMPLIANT",
+  "paid_api_cost_usd": 0.0,
+  "requires_hardcoded_paid_key": false,
+  "source_evidence": [
+    {
+      "file": "README.md",
+      "lines": "45, 77",
+      "finding": "Users control which LLM providers and keys to use so the site host does not pay for LLM calls."
+    },
+    {
+      "file": "docs/worldwide_agentic_web_mvp_spec.md",
+      "lines": "80, 92-93, 345-369",
+      "finding": "Section 4 (Pluggable Inference) does not mandate a specific inference wire protocol and forbids placing credentials in public manifests or network files."
+    },
+    {
+      "file": "conformance/criteria.mjs",
+      "lines": "181-186, 230-235",
+      "finding": "Checks F1 (files.secrets) and P6 (page.key) explicitly forbid embedding publisher API keys in public files."
+    },
+    {
+      "file": "conformance/how_it_works.md",
+      "lines": "25-30, 148-151, 275-277",
+      "finding": "Stage 1 conformance (check_site.mjs) tests page.runs using a fake key + local scripted_model.mjs; real-request key is optional and skipped when unset."
+    },
+    {
+      "file": "conformance/page_rules.mjs",
+      "lines": "170-176",
+      "finding": "Replacing the BYOK router solely with browser://local without a BYOK key field fails page.runs (nothingRan / browserModel). Therefore, keeping the unmodified Reference Runtime BYOK path alongside an explicit $0.00 local deterministic multi-agent mode satisfies both Stage 1 conformance and $0.00 zero-key interactive execution."
+    },
+    {
+      "file": "conformance/driver_scripts.mjs",
+      "lines": "156-160",
+      "finding": "DriverScripts.KEYLESS_WORDS explicitly skips zero-key/demo buttons when saving its conformance test key, allowing dual-mode sites to coexist cleanly with Stage 1 checks."
+    }
+  ],
+  "architecture_decision": "Dual-mode static site: (1) Official unmodified Cognizant Reference Runtime (docs/runtime/) with agent-manifest.json, agentgrant_navigator.network.json, website_* actions, and action-bridge for Stage 1 conformance and optional BYOK; (2) $0.00 Deterministic Local Multi-Agent Coordinator + interactive navigator UI + WebCrypto SHA-256 verifier for zero-cost, zero-key interactive execution."
+}

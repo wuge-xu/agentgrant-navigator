@@ -1,0 +1,469 @@
+{
+  "metadata": {
+    "catalog_name": "AgentGrant Navigator Public Opportunity Catalog",
+    "version": "1.0.0",
+    "reference_date": "2026-12-17",
+    "data_provenance": [
+      "BOUNTY/data/fresh_opportunities_2026-12-17.json",
+      "BOUNTY/data/fresh_opportunities_2026-12-17_pm.md",
+      "BOUNTY/data/fresh_opportunities_2026-12-17_night.md",
+      "BOUNTY/data/bounties.json",
+      "BOUNTY/data/verified_org_cash_bounties.json"
+    ],
+    "privacy_guarantee": "Public sanitized competition metadata only; zero .secrets, zero private keys, zero PII."
+  },
+  "grants": [
+    {
+      "id": "open-agentic-web-challenge",
+      "title": "Open Agentic Web Challenge",
+      "platform": "Devpost",
+      "organizer": "Cognizant AI Lab",
+      "url": "https://cognizant-agenticweb.devpost.com/",
+      "reward_usd": 10000,
+      "reward_display": "$10,000 USD",
+      "payout_rail": "payoneer_wire",
+      "payout_cn_compatible": "unconfirmed",
+      "deadline": "2027-01-11",
+      "region_policy": "global_verify_rules",
+      "student_only": false,
+      "zero_cost_feasible": true,
+      "faucet_gated": false,
+      "mainnet_gas_required": false,
+      "telecom_credit_gate": false,
+      "skills": [
+        "ai-agents",
+        "web",
+        "json-schema",
+        "javascript"
+      ],
+      "summary": "Build publicly accessible interconnected agentic websites following the Worldwide Agentic Web MVP Spec with browser execution and BYOK.",
+      "deliverables": [
+        "Public HTTPS agent-manifest.json and resolved .network.json with CORS",
+        "Browser-executable runtime with grounded website_* or MCP capabilities",
+        "Open-source repository + <2 min narrated demo video",
+        "Manual verification of Devpost individual payout rules before submit"
+      ],
+      "gating_notes": [
+        "Site host must NOT hardcode paid LLM API keys (BYOK or publisher-funded only).",
+        "Devpost rules/eligibility must be manually verified in browser due to Cloudflare protection."
+      ]
+    },
+    {
+      "id": "solana-blitz-v11",
+      "title": "Solana Blitz v11 — Play the Market",
+      "platform": "MagicBlock Build / Luma",
+      "organizer": "MagicBlock",
+      "url": "https://build.magicblock.app?stage=blitz#submit",
+      "reward_usd": 1000,
+      "reward_display": "$1,000 USDC (Solana)",
+      "payout_rail": "crypto_usdc_sol",
+      "payout_cn_compatible": "yes",
+      "deadline": "2026-12-22",
+      "region_policy": "global",
+      "student_only": false,
+      "zero_cost_feasible": true,
+      "faucet_gated": false,
+      "mainnet_gas_required": false,
+      "telecom_credit_gate": false,
+      "skills": [
+        "solana",
+        "web3",
+        "gaming",
+        "typescript",
+        "python"
+      ],
+      "summary": "Entertainment Finance ('Play the Market') challenge leveraging MagicBlock Ephemeral Rollups zero-fee transactions.",
+      "deliverables": [
+        "Live MagicBlock Ephemeral Rollups tx explorer proof",
+        "Public GitHub repository + live web app",
+        "Demo video + pitch deck",
+        "Fresh Solana payout wallet via build.magicblock.app"
+      ],
+      "gating_notes": [
+        "Ephemeral Rollups allow zero-baseFee tx verification at $0.00 cost."
+      ]
+    },
+    {
+      "id": "bnb-privacy-fourmeme",
+      "title": "BNB Privacy Hackathon — Four.meme Track",
+      "platform": "HackQuest",
+      "organizer": "BNB Chain / Four.meme",
+      "url": "https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon",
+      "reward_usd": 5000,
+      "reward_display": "$5,000 USD / cUSDT",
+      "payout_rail": "onchain_usdc_cusdt",
+      "payout_cn_compatible": "yes",
+      "deadline": "2027-01-15",
+      "region_policy": "global",
+      "student_only": false,
+      "zero_cost_feasible": true,
+      "faucet_gated": false,
+      "mainnet_gas_required": false,
+      "telecom_credit_gate": false,
+      "skills": [
+        "privacy",
+        "cryptography",
+        "web3",
+        "python",
+        "javascript"
+      ],
+      "summary": "Private Moves, Public Memes: sealed-commitment fair launch mechanisms; clearly labelled simulations permitted without mainnet token deployment.",
+      "deliverables": [
+        "Public GitHub repo + live web app",
+        "X post introducing the project + demo pitch video",
+        "HackQuest submission + Partner Google Form entry"
+      ],
+      "gating_notes": [
+        "Labelled simulation + read-only BSC Mainnet anchor passes at $0.00 gas."
+      ]
+    },
+    {
+      "id": "bnb-privacy-zama",
+      "title": "BNB Privacy Hackathon — Zama Confidential Onchain Finance",
+      "platform": "HackQuest",
+      "organizer": "BNB Chain / Zama",
+      "url": "https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon",
+      "reward_usd": 10000,
+      "reward_display": "$10,000 cUSDT",
+      "payout_rail": "onchain_usdc_cusdt",
+      "payout_cn_compatible": "yes",
+      "deadline": "2027-01-15",
+      "region_policy": "global",
+      "student_only": false,
+      "zero_cost_feasible": false,
+      "faucet_gated": true,
+      "mainnet_gas_required": false,
+      "telecom_credit_gate": false,
+      "skills": [
+        "fhe",
+        "solidity",
+        "privacy",
+        "web3"
+      ],
+      "summary": "Build confidential onchain finance dApps on BSC Testnet using Zama FHEVM.",
+      "deliverables": [
+        "Functioning BSC Testnet contract deployment",
+        "Public GitHub repo + live frontend + X post + pitch video"
+      ],
+      "gating_notes": [
+        "Faucet-gated: public tBNB web faucets (BNB Chain, QuickNode, Chainstack) require 0.002 BNB or 0.08 ETH mainnet balance or manual Telegram/Discord bot claim."
+      ]
+    },
+    {
+      "id": "bnb-privacy-hinkal",
+      "title": "BNB Privacy Hackathon — Hinkal Private Transactions",
+      "platform": "HackQuest",
+      "organizer": "BNB Chain / Hinkal",
+      "url": "https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon",
+      "reward_usd": 2500,
+      "reward_display": "$2,500 USD",
+      "payout_rail": "onchain_usdc_cusdt",
+      "payout_cn_compatible": "yes",
+      "deadline": "2027-01-15",
+      "region_policy": "global",
+      "student_only": false,
+      "zero_cost_feasible": false,
+      "faucet_gated": false,
+      "mainnet_gas_required": true,
+      "telecom_credit_gate": false,
+      "skills": [
+        "privacy",
+        "solidity",
+        "web3"
+      ],
+      "summary": "Private transactions on BNB Chain requiring real mainnet execution.",
+      "deliverables": [
+        "Verified BSC Mainnet private transaction hashes",
+        "Public GitHub repo + app website + X post + pitch video"
+      ],
+      "gating_notes": [
+        "Mainnet gas required: violates strict $0.00 zero-capital execution constraint."
+      ]
+    },
+    {
+      "id": "bittensor-global-track1",
+      "title": "2026 Bittensor Global Hackathon — Track 1: Build a Subnet",
+      "platform": "HackQuest",
+      "organizer": "Federation / Bittensor",
+      "url": "https://www.hackquest.io/hackathons/2026-Bittensor-Global-Hackathon",
+      "reward_usd": 11000,
+      "reward_display": "$11,000 USDC",
+      "payout_rail": "onchain_usdc_cusdt",
+      "payout_cn_compatible": "yes",
+      "deadline": "2027-01-19",
+      "region_policy": "global",
+      "student_only": false,
+      "zero_cost_feasible": false,
+      "faucet_gated": true,
+      "mainnet_gas_required": false,
+      "telecom_credit_gate": false,
+      "skills": [
+        "bittensor",
+        "python",
+        "ml",
+        "infrastructure"
+      ],
+      "summary": "Launch a live custom Bittensor subnet registered on Testnet.",
+      "deliverables": [
+        "Live Bittensor Testnet NetUID registration",
+        "Public GitHub repo + working miner/validator + demo video"
+      ],
+      "gating_notes": [
+        "Faucet-gated: registering a Testnet NetUID requires Testnet TAO from gated faucets."
+      ]
+    },
+    {
+      "id": "bittensor-global-track3",
+      "title": "2026 Bittensor Global Hackathon — Track 3: Build with Subnets",
+      "platform": "HackQuest",
+      "organizer": "Federation / Bittensor",
+      "url": "https://www.hackquest.io/hackathons/2026-Bittensor-Global-Hackathon",
+      "reward_usd": 3000,
+      "reward_display": "$3,000 USDC",
+      "payout_rail": "onchain_usdc_cusdt",
+      "payout_cn_compatible": "yes",
+      "deadline": "2027-01-19",
+      "region_policy": "global",
+      "student_only": false,
+      "zero_cost_feasible": true,
+      "faucet_gated": false,
+      "mainnet_gas_required": false,
+      "telecom_credit_gate": false,
+      "skills": [
+        "bittensor",
+        "python",
+        "defi",
+        "ai-agents"
+      ],
+      "summary": "Compose >=5 live Bittensor Finney subnets (no NetUID deployment required; +10 multi-subnet bonus).",
+      "deliverables": [
+        "Integration across >=5 distinct Finney subnets for bonus points",
+        "Public GitHub repo + live app + demo video + short pitch"
+      ],
+      "gating_notes": [
+        "Track 3 explicitly exempts Testnet NetUID registration; Finney read-only RPC is $0.00."
+      ]
+    },
+    {
+      "id": "stellar-full-orbit",
+      "title": "Stellar Hacks: Full Orbit",
+      "platform": "DoraHacks",
+      "organizer": "Stellar Development Foundation",
+      "url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail",
+      "reward_usd": 10000,
+      "reward_display": "$10,000 XLM",
+      "payout_rail": "crypto_xlm",
+      "payout_cn_compatible": "yes",
+      "deadline": "2026-12-29",
+      "region_policy": "global",
+      "student_only": false,
+      "zero_cost_feasible": true,
+      "faucet_gated": false,
+      "mainnet_gas_required": false,
+      "telecom_credit_gate": false,
+      "skills": [
+        "stellar",
+        "python",
+        "web3",
+        "escrow"
+      ],
+      "summary": "Build production-grade Stellar / Soroban applications using free Testnet Friendbot funding.",
+      "deliverables": [
+        "Verified Stellar Testnet transaction hashes on Horizon",
+        "Public GitHub repo + DoraHacks BUIDL + demo video"
+      ],
+      "gating_notes": [
+        "Stellar Testnet Friendbot is open and free ($0.00)."
+      ]
+    },
+    {
+      "id": "cortensor-hackathon-5",
+      "title": "Cortensor Hackathon #5",
+      "platform": "DoraHacks",
+      "organizer": "Cortensor",
+      "url": "https://dorahacks.io/hackathon/cortensor-5/detail",
+      "reward_usd": 1150,
+      "reward_display": "$1,150 in $COR",
+      "payout_rail": "crypto_erc20",
+      "payout_cn_compatible": "yes",
+      "deadline": "2026-12-19",
+      "region_policy": "global",
+      "student_only": false,
+      "zero_cost_feasible": true,
+      "faucet_gated": false,
+      "mainnet_gas_required": false,
+      "telecom_credit_gate": false,
+      "skills": [
+        "ai-agents",
+        "python",
+        "sdk",
+        "openminion"
+      ],
+      "summary": "Build community agent projects and PRs using Cortensor / OpenMinion SDK.",
+      "deliverables": [
+        "PR to cortensor/community-projects",
+        "Repro scripts + BUILDING_BLOCKS_TESTED.md + demo video"
+      ],
+      "gating_notes": [
+        "Urgent deadline (2026-12-19); $0.00 SDK/local verification supported."
+      ]
+    },
+    {
+      "id": "cloud9-jetbrains-cat2",
+      "title": "Cloud9 x JetBrains: Sky's The Limit (Category 2)",
+      "platform": "Devpost",
+      "organizer": "Cloud9 / JetBrains",
+      "url": "https://cloud9.devpost.com/",
+      "reward_usd": 8000,
+      "reward_display": "$6,000 + $2,000 USD",
+      "payout_rail": "payoneer_wire",
+      "payout_cn_compatible": "unconfirmed",
+      "deadline": "2027-01-12",
+      "region_policy": "global_verify_rules",
+      "student_only": false,
+      "zero_cost_feasible": true,
+      "faucet_gated": false,
+      "mainnet_gas_required": false,
+      "telecom_credit_gate": false,
+      "skills": [
+        "ai-agents",
+        "python",
+        "javascript",
+        "jetbrains",
+        "gaming"
+      ],
+      "summary": "League of Legends draft coaching & esports analytics tools built with JetBrains IDEs.",
+      "deliverables": [
+        "JetBrains IDE workflow evidence + .idea inspection summary",
+        "Public GitHub repo + <3 min YouTube demo + Devpost submission",
+        "Manual verification of Devpost individual payout rules before submit"
+      ],
+      "gating_notes": [
+        "Official Riot Data Dragon JSON is public & $0.00; Devpost payout eligibility requires human check."
+      ]
+    },
+    {
+      "id": "twilio-voice-ai",
+      "title": "Twilio Voice AI Hackathon",
+      "platform": "Devpost",
+      "organizer": "Twilio",
+      "url": "https://twilio.devpost.com/",
+      "reward_usd": 30000,
+      "reward_display": "$30,000 USD",
+      "payout_rail": "payoneer_wire",
+      "payout_cn_compatible": "unconfirmed",
+      "deadline": "2027-01-25",
+      "region_policy": "global_verify_rules",
+      "student_only": false,
+      "zero_cost_feasible": false,
+      "faucet_gated": false,
+      "mainnet_gas_required": false,
+      "telecom_credit_gate": true,
+      "skills": [
+        "ai-agents",
+        "voice",
+        "python",
+        "javascript"
+      ],
+      "summary": "Voice AI agent or Voice-First NPC built on Twilio Voice API.",
+      "deliverables": [
+        "Twilio Voice integration + phone verification",
+        "Public repo + Devpost submission + demo video"
+      ],
+      "gating_notes": [
+        "Telecom/credit gate: requires Twilio phone number & outbound carrier/trial verification; rules returned HTTP 403 Cloudflare."
+      ]
+    },
+    {
+      "id": "superteam-ukraine-student",
+      "title": "[Superteam Ukraine] Best Ukrainian Student Projects — Dev3Pack",
+      "platform": "Superteam Earn",
+      "organizer": "Superteam Ukraine",
+      "url": "https://earn.superteam.fun/listings/bounty/best-ukrainian-student-projects-dev3pack-hackathon",
+      "reward_usd": 550,
+      "reward_display": "550 USDG",
+      "payout_rail": "crypto_usdc_sol",
+      "payout_cn_compatible": "yes",
+      "deadline": "2026-12-09",
+      "region_policy": "ukraine_only",
+      "student_only": true,
+      "zero_cost_feasible": true,
+      "faucet_gated": false,
+      "mainnet_gas_required": false,
+      "telecom_credit_gate": false,
+      "skills": [
+        "solana",
+        "web3"
+      ],
+      "summary": "Regional student track for Ukrainian university builders.",
+      "deliverables": [
+        "Ukrainian student eligibility proof",
+        "Project submission"
+      ],
+      "gating_notes": [
+        "Excluded for non-Ukrainian non-student applicants AND deadline 2026-12-09 has already passed."
+      ]
+    },
+    {
+      "id": "superteam-uk-internships",
+      "title": "Superteam UK Internships with Startups",
+      "platform": "Superteam Earn",
+      "organizer": "Superteam UK",
+      "url": "https://earn.superteam.fun/listings/bounty/superteam-uk-internships",
+      "reward_usd": 1000,
+      "reward_display": "1,000 USDG",
+      "payout_rail": "crypto_usdc_sol",
+      "payout_cn_compatible": "yes",
+      "deadline": "2027-02-13",
+      "region_policy": "uk_only",
+      "student_only": false,
+      "zero_cost_feasible": true,
+      "faucet_gated": false,
+      "mainnet_gas_required": false,
+      "telecom_credit_gate": false,
+      "skills": [
+        "solana",
+        "typescript",
+        "web3"
+      ],
+      "summary": "UK-based startup internship placement bounty.",
+      "deliverables": [
+        "UK work/residency eligibility verification"
+      ],
+      "gating_notes": [
+        "Region-restricted: requires UK eligibility/presence."
+      ]
+    },
+    {
+      "id": "oss-algora-stripe-sample",
+      "title": "Representative Algora / Polar / Stripe-Only OSS Bounty",
+      "platform": "GitHub Issues / Algora",
+      "organizer": "OSS Maintainers (Catalog Pattern)",
+      "url": "https://github.com/algora-io/algora",
+      "reward_usd": 500,
+      "reward_display": "$500 USD (Stripe Connect)",
+      "payout_rail": "stripe_only",
+      "payout_cn_compatible": "no",
+      "deadline": "2027-02-01",
+      "region_policy": "stripe_supported_countries",
+      "student_only": false,
+      "zero_cost_feasible": true,
+      "faucet_gated": false,
+      "mainnet_gas_required": false,
+      "telecom_credit_gate": false,
+      "skills": [
+        "typescript",
+        "python",
+        "web"
+      ],
+      "summary": "Representative OSS issue bounty whose payout rail exclusively uses Stripe Connect / Algora / Polar.",
+      "deliverables": [
+        "Merged PR + Stripe Connect onboarding"
+      ],
+      "gating_notes": [
+        "Excluded by payout-rail policy: Algora/Polar/Stripe-only rails are incompatible with CN individual settlement."
+      ]
+    }
+  ],
+  "canonical_sha256": "fec1183545341195ff81ae2c0103665812782f3eab7b2619cba7c5717c877e9d"
+}

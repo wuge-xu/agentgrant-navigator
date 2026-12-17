@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "agentgrant_navigator",
+  "front_man": "grant_navigator",
+  "available": false,
+  "reason": "This is a static GitHub Pages bundle; a public MCP facade requires an application host."
+}

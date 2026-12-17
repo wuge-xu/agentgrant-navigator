@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agentgrant_navigator",
+      "front_man": "grant_navigator",
+      "aliases": [
+        "agentgrant_navigator",
+        "grant_navigator"
+      ],
+      "url": "agentgrant_navigator"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

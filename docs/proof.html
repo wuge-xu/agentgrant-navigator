@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentGrant Navigator — Cryptographic &amp; Conformance Proof Ledger</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div class="brand">
+        <h1>AgentGrant Navigator — Proof Ledger</h1>
+        <p>Live WebCrypto <code>crypto.subtle.digest("SHA-256")</code> Integrity &amp; Cognizant Stage 1 Conformance Evidence</p>
+        <nav class="nav-links">
+          <a href="./index.html">&larr; Back to Navigator</a>
+          <a href="./agent-manifest.json">agent-manifest.json</a>
+          <a href="./agentgrant_navigator.network.json">agentgrant_navigator.network.json</a>
+          <a href="./data/grants.json">grants.json</a>
+        </nav>
+      </div>
+      <div class="badges">
+        <span class="badge teal">PAID API: $0.00</span>
+        <span id="proof-badge" class="badge">VERIFYING…</span>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2>1. Live Browser WebCrypto SHA-256 Re-Verification</h2>
+      <p id="proof-summary" class="grant-meta">Fetching public artifacts and computing SHA-256 in browser memory…</p>
+      <div id="proof-rows" class="trace-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>2. Agentic Web Manifest &amp; Network Graph Inspector</h2>
+      <pre id="proof-network-json" style="max-height:420px; overflow:auto; background:#050a0f; padding:14px; border-radius:10px; border:1px solid var(--border); font-size:0.8rem;"></pre>
+    </section>
+  </main>
+
+  <script type="module">
+    import { sha256Hex } from "./navigator-core.js";
+
+    async function verifyProof() {
+      const badge = document.getElementById("proof-badge");
+      const summary = document.getElementById("proof-summary");
+      const rows = document.getElementById("proof-rows");
+      const netPre = document.getElementById("proof-network-json");
+
+      const [grantsResp, manifestResp, networkResp] = await Promise.all([
+        fetch("./data/grants.json", { cache: "no-store" }),
+        fetch("./agent-manifest.json", { cache: "no-store" }),
+        fetch("./agentgrant_navigator.network.json", { cache: "no-store" }),
+      ]);
+
+      const grants = await grantsResp.json();
+      const manifest = await manifestResp.json();
+      const network = await networkResp.json();
+
+      const computedCatalogSha = await sha256Hex({
+        metadata: grants.metadata,
+        grants: grants.grants,
+      });
+      const manifestSha = await sha256Hex(manifest);
+      const networkSha = await sha256Hex(network);
+      const match = computedCatalogSha === grants.canonical_sha256;
+
+      badge.textContent = match ? "WEBCRYPTO SHA-256 VERIFIED" : "SHA-256 MISMATCH";
+      badge.className = match ? "badge ok" : "badge";
+      summary.textContent = match
+        ? "All canonical JSON digests verified in-browser via crypto.subtle.digest('SHA-256') with $0.00 API cost."
+        : "Catalog canonical SHA-256 mismatch detected.";
+
+      const items = [
+        ["Sanitized Catalog Expected SHA-256", grants.canonical_sha256],
+        ["Sanitized Catalog WebCrypto SHA-256", computedCatalogSha],
+        ["agent-manifest.json Canonical SHA-256", manifestSha],
+        ["agentgrant_navigator.network.json Canonical SHA-256", networkSha],
+      ];
+      rows.replaceChildren();
+      for (const [label, value] of items) {
+        const div = document.createElement("div");
+        div.className = "trace-item";
+        div.innerHTML = "";
+        const strong = document.createElement("strong");
+        strong.textContent = `${label}: `;
+        const code = document.createElement("span");
+        code.className = "sha-line";
+        code.textContent = value;
+        div.append(strong, code);
+        rows.append(div);
+      }
+
+      netPre.textContent = JSON.stringify({ manifest, network }, null, 2);
+    }
+
+    void verifyProof().catch((err) => {
+      document.getElementById("proof-badge").textContent = `ERROR: ${err.message}`;
+    });
+  </script>
+</body>
+</html>

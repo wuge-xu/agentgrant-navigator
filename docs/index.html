@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentGrant Navigator — $0.00 Open Agentic Web Multi-Agent Grant Auditor</title>
+  <link rel="icon" href="data:,">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./app-ui.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div class="brand">
+        <h1>AgentGrant Navigator</h1>
+        <p>Open Agentic Web Multi-Agent Hackathon &amp; Bounty Eligibility Auditor ($0.00 Deterministic + Optional BYOK)</p>
+        <nav class="nav-links" aria-label="Primary artifacts">
+          <a href="./proof.html">Cryptographic &amp; Conformance Proof</a>
+          <a href="./agent-manifest.json">agent-manifest.json</a>
+          <a href="./agentgrant_navigator.network.json">agentgrant_navigator.network.json</a>
+          <a href="./bridge/action-bridge.html">Cross-Site Action Bridge</a>
+          <a href="./data/grants.json">Sanitized Catalog JSON</a>
+          <a href="#assistant">Open Agentic Web BYOK Runtime</a>
+        </nav>
+      </div>
+      <div class="badges">
+        <span class="badge teal">PAID API: $0.00</span>
+        <span id="webcrypto-badge" class="badge">VERIFYING WEBCRYPTO SHA-256…</span>
+      </div>
+    </header>
+
+    <section class="panel" aria-labelledby="filters-heading">
+      <h2 id="filters-heading">1. Constraint Profile &amp; Real-Time Eligibility Filter</h2>
+      <form id="filter-form" class="filter-grid">
+        <div class="field">
+          <label for="f-region">Applicant Region</label>
+          <select id="f-region">
+            <option value="CN">CN (China Individual)</option>
+            <option value="US">US (United States)</option>
+            <option value="UK">UK (United Kingdom)</option>
+            <option value="UA">UA (Ukraine)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-budget">Max Capital Budget ($ USD)</label>
+          <input id="f-budget" type="number" min="0" step="1" value="0">
+        </div>
+        <div class="field">
+          <label for="f-reward">Min Reward ($ USD)</label>
+          <input id="f-reward" type="number" min="0" step="100" value="0">
+        </div>
+        <div class="field">
+          <label for="f-deadline">Deadline Cutoff</label>
+          <input id="f-deadline" type="date" value="">
+        </div>
+        <div class="field">
+          <label for="f-skills">Skills (comma-separated)</label>
+          <input id="f-skills" type="text" placeholder="ai-agents, python, solana, privacy">
+        </div>
+        <div class="field">
+          <label class="checkbox-row"><input id="f-student" type="checkbox"> Enrolled Student</label>
+          <label class="checkbox-row"><input id="f-unconfirmed" type="checkbox" checked> Include UNCONFIRMED payout rails</label>
+        </div>
+        <div class="field" style="display:flex; gap:8px;">
+          <button class="btn" type="submit" id="btn-apply-filters">Apply Filters</button>
+          <button class="btn secondary" type="button" id="btn-reset-filters">Reset</button>
+        </div>
+      </form>
+
+      <div class="summary-strip">
+        <div class="stat-card"><div class="k">Public Catalog</div><div class="v" id="stat-total">-</div></div>
+        <div class="stat-card"><div class="k">Eligible Now</div><div class="v" id="stat-eligible">-</div></div>
+        <div class="stat-card"><div class="k">Excluded / Gated</div><div class="v" id="stat-excluded">-</div></div>
+        <div class="stat-card"><div class="k">LLM API Cost</div><div class="v" id="stat-cost">$0.00</div></div>
+      </div>
+      <p id="catalog-sha" class="sha-line" style="margin-top:12px;">Computing WebCrypto SHA-256…</p>
+    </section>
+
+    <section class="panel" aria-labelledby="det-heading">
+      <h2 id="det-heading">2. $0.00 Deterministic Multi-Agent Coordinator (Zero-Key Local Adapter)</h2>
+      <p class="grant-meta" style="margin-bottom:10px;">
+        Executes the 3-agent graph (<code>grant_navigator</code> &rarr; <code>eligibility_auditor</code> &rarr; <code>checklist_builder</code>) locally in-browser at $0.00 without external API keys.
+      </p>
+      <div class="det-row">
+        <input id="det-prompt" type="text" aria-label="Deterministic rule filter command" placeholder="e.g. CN $0.00 skill=ai-agents or why is zama gated">
+        <button id="btn-det-run" class="btn" type="button">Run $0.00 Deterministic Mode</button>
+        <button id="btn-show-agent-json" class="btn secondary" type="button">Inspect Agent JSON Entrypoint</button>
+      </div>
+      <div class="det-row">
+        <button class="btn secondary" type="button" data-preset="CN $0.00 skill=ai-agents">Preset: CN $0 AI Agents</button>
+        <button class="btn secondary" type="button" data-preset="why is zama or superteam excluded?">Preset: Explain Gates</button>
+        <button class="btn secondary" type="button" data-preset="bittensor-global-track3">Preset: Bittensor Track 3</button>
+        <button class="btn secondary" type="button" data-preset="submit the form on devpost for me">Preset: Guardrail Refusal</button>
+      </div>
+      <div id="det-trace" class="trace-list"></div>
+      <p id="det-dossier-sha" class="sha-line" style="margin-top:10px;"></p>
+      <pre id="agent-json-export" hidden style="max-height:260px; overflow:auto; background:#050a0f; padding:12px; border-radius:8px; border:1px solid var(--border); font-size:0.78rem;"></pre>
+    </section>
+
+    <section class="split-2">
+      <div class="panel" style="margin-top:0;">
+        <h2>3. Eligible Opportunities</h2>
+        <div id="eligible-list" class="grant-list"></div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <div class="panel" style="margin-top:0;">
+          <h2>4. Excluded / Gated Audit Log</h2>
+          <div id="excluded-list" class="grant-list"></div>
+        </div>
+
+        <div class="panel" style="margin-top:0;">
+          <h2>5. Submission Checklist &amp; Local Packet Lock</h2>
+          <div id="checklist-title" class="grant-title">Select a grant</div>
+          <div id="checklist-status" class="grant-meta"></div>
+          <ol id="checklist-steps" class="checklist-ol"></ol>
+          <p id="checklist-sha" class="sha-line"></p>
+          <div class="det-row" style="margin-top:10px;">
+            <input id="packet-label" type="text" aria-label="Builder handle for packet" value="wuge-xu-builder" placeholder="Non-PII builder handle">
+            <button id="btn-lock-packet" class="btn" type="button">Lock Local Packet ($0.00)</button>
+          </div>
+          <p id="packet-output" class="grant-meta"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">6. Ask AgentGrant Navigator (Official Open Agentic Web BYOK Runtime)</h2>
+      <p>Conforming Cognizant <code>nsdeploy</code> browser runtime with <code>website_*</code> tools and cross-site action bridge. Supply an optional BYO-Key in settings below, or use the $0.00 deterministic engine above with no key.</p>
+      <p class="assistant-note">Your messages and this page's data go only to the LLM provider you choose in the settings below. Locking a submission packet asks for confirmation first.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, you can still use the $0.00 deterministic navigator above.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
